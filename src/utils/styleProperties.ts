@@ -132,14 +132,22 @@ export function getStyleProperties() {
   const properties = new Set<string>()
   for (const name of declared) {
     const target = name.startsWith('--') || longhandSet.has(name) ? name : (ALIASES[name] ?? name)
-    properties.add(target)
+    // Only include real computed longhands (and kept custom properties).
+    // Passing shorthands (like `margin`) to `includeStyleProperties` bypasses
+    // `modern-screenshot`'s default-style diffing and root margin stripping,
+    // which causes the captured image to be offset.
+    if (target.startsWith('--') || longhandSet.has(target)) {
+      properties.add(target)
+    }
     for (const longhand of longhands) {
       if (longhand === target || longhand.startsWith(`${target}-`)) {
         properties.add(longhand)
       }
     }
     for (const longhand of EXTRA_LONGHANDS[target] ?? []) {
-      properties.add(longhand)
+      if (longhandSet.has(longhand)) {
+        properties.add(longhand)
+      }
     }
   }
 

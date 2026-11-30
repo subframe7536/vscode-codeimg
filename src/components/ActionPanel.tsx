@@ -101,7 +101,7 @@ export default function ActionPanel(props: { codeblockRef: Accessor<HTMLDivEleme
           <Show
             when={!copyFailed()}
             fallback={
-              <TextWithPrefixIcon icon="i-lucide-triangle-exclamation-point" text="Copy failed" />
+              <TextWithPrefixIcon icon="i-lucide-x" text="Copy failed" />
             }
           >
             <Show
@@ -122,7 +122,7 @@ export default function ActionPanel(props: { codeblockRef: Accessor<HTMLDivEleme
         <Show
           when={!saveFailed()}
           fallback={
-            <TextWithPrefixIcon icon="i-lucide-triangle-exclamation-point" text="Save failed" />
+            <TextWithPrefixIcon icon="i-lucide-x" text="Save failed" />
           }
         >
           <Show

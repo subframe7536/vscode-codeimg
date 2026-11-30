@@ -100,9 +100,7 @@ export default function ActionPanel(props: { codeblockRef: Accessor<HTMLDivEleme
         >
           <Show
             when={!copyFailed()}
-            fallback={
-              <TextWithPrefixIcon icon="i-lucide-x" text="Copy failed" />
-            }
+            fallback={<TextWithPrefixIcon icon="i-lucide-x" text="Copy failed" />}
           >
             <Show
               when={!operate.isCopied()}
@@ -121,9 +119,7 @@ export default function ActionPanel(props: { codeblockRef: Accessor<HTMLDivEleme
       >
         <Show
           when={!saveFailed()}
-          fallback={
-            <TextWithPrefixIcon icon="i-lucide-x" text="Save failed" />
-          }
+          fallback={<TextWithPrefixIcon icon="i-lucide-x" text="Save failed" />}
         >
           <Show
             when={!isSaving()}
